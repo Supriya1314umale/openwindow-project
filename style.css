@@ -64,7 +64,7 @@
   background: linear-gradient(135deg, #0a2540, #133b6b);
   color: white;
   text-align: center;
-  padding: 80px 20px 0 20px;
+  /* padding: 80px 20px 0 20px; */
 }
 
 .hero h1 {
@@ -117,7 +117,7 @@
 /* WAVE */
 .wave svg {
   display: block;
-  width: 100%;
+  width: 105%;
   margin-top: 60px;
 }
 
@@ -125,7 +125,7 @@
 .next-section {
   background: white;
   text-align: center;
-  padding: 80px 20px;
+  padding: 80px ;
 }
 
 /* RESPONSIVE */
@@ -157,7 +157,7 @@
 /* SECOND SLIDE */
 .stats-section {
   background: white;
-  padding: 100px 40px 0 40px;
+  /* padding: 100px 0px 0 0px; */
 }
 
 .stats-container {
@@ -279,35 +279,20 @@
 
 .wave-divider {
   width: 100%;
-  overflow: hidden;
   line-height: 0;
 }
 
 .waves {
   width: 100%;
-  height: 140px;
-  display: block;
-}
-
-.waves {
-  width: 130%;
-  margin-left: -15%;
-  height: 140px;
-}
-
-.wave svg {
-  display: block;
-  width: 100%;
-  margin-bottom: -7px;
-}
-
-.wave-wrapper {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
   height: 120px;
-  overflow: hidden;
+  display: block;
 }
+
+
+
+
+
+
 
 /* BASE WAVE */
 .wave {
@@ -357,7 +342,8 @@
 /* THERAPISTS SECTION */
 .therapists-section {
   background: white;
-  padding: 100px 40px 120px 40px;
+  padding: 100px 0px 120px 0px ;
+  margin-top:10px ;
   width: 100%;
   position: relative;
 }
@@ -434,8 +420,9 @@
 /* HOW IT WORKS SECTION */
 .how-section {
   background: white;
-  padding: 100px 20px;
-  text-align: center;
+ /* padding: 100px 0px 120px 0px ; */
+  margin-top:10px ;
+    text-align: center;
 }
 
 .section-title {
@@ -691,18 +678,14 @@
 
 /* FOOTER */
 .site-footer {
-  background: #9394cc;
+  background: #ffffff;
   padding: 50px 8%;
   font-size: 14px;
   color: #444;
+  text-align: center;
 }
 
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-}
+
 
 .footer-links {
   display: flex;
@@ -744,19 +727,9 @@
   background: #31416d;
 }
 
-.site-footer hr {
-  margin: 30px 0;
-  border: none;
-  height: 1px;
-  background: #ddd;
-}
 
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
+
+
 
 .legal-links {
   display: flex;
@@ -771,4 +744,50 @@
 
 .legal-links a:hover {
   color: #244297;
+}
+.wave-divider {
+  line-height: 0;
+  overflow: hidden;
+  margin-left: 0%;
+}
+
+.waves {
+  position: relative;
+  width: 105%;
+  height: 120px;
+  display: block;
+}
+
+/* ANIMATION */
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-90px,0,0);
+  }
+  100% {
+    transform: translate3d(85px,0,0);
+  }
 }
