@@ -1,0 +1,774 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: #0a2540;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.login-btn {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.start-btn {
+  background: #4da3ff;
+  border: none;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0a2540, #133b6b);
+  color: white;
+  text-align: center;
+  padding: 80px 20px 0 20px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+/* CARDS */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.therapy-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  width: 260px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.therapy-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255,255,255,0.15);
+}
+
+.therapy-card h3 {
+  margin-bottom: 10px;
+}
+
+.therapy-card button {
+  margin-top: 15px;
+  background: #4da3ff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 15px;
+  color: white;
+  cursor: pointer;
+}
+
+/* WAVE */
+.wave svg {
+  display: block;
+  width: 100%;
+  margin-top: 60px;
+}
+
+/* NEXT SECTION */
+.next-section {
+  background: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .nav-links {
+    position: absolute;
+    right: 0;
+    top: 70px;
+    background: #0a2540;
+    flex-direction: column;
+    width: 220px;
+    display: none;
+    padding: 20px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+
+/* SECOND SLIDE */
+.stats-section {
+  background: white;
+  padding: 100px 40px 0 40px;
+}
+
+.stats-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stats-left h2 {
+  font-size: 42px;
+  color: #0a2540;
+}
+
+.stats-left span {
+  color: #4da3ff;
+  font-weight: bold;
+}
+
+.stats-right {
+  min-width: 280px;
+}
+
+.stat-item {
+  margin-bottom: 30px;
+  border-bottom: 1px solid #cbd6e2;
+  padding-bottom: 15px;
+}
+
+.stat-item h3 {
+  color: #133b6b;
+  font-size: 28px;
+}
+
+.stat-item p {
+  color: #555;
+}
+
+/* SMOOTH SECTION FLOW */
+.hero,
+.stats-section {
+  position: relative;
+}
+
+
+/*Waves*/
+
+.waves {
+  position: relative;
+  width: 100%;
+  height: 15vh;
+  margin-bottom: -7px;
+  /*Fix for safari gap*/
+  min-height: 100px;
+  max-height: 150px;
+}
+
+.content {
+  position: relative;
+  height: 20vh;
+  text-align: center;
+  background-color: white;
+}
+
+/* Animation */
+
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+/* /* Shrinking for mobile */
+@media (max-width: 768px) {
+  .waves {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .content {
+    height: 30vh;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+
+
+.wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.waves {
+  width: 100%;
+  height: 140px;
+  display: block;
+}
+
+.waves {
+  width: 130%;
+  margin-left: -15%;
+  height: 140px;
+}
+
+.wave svg {
+  display: block;
+  width: 100%;
+  margin-bottom: -7px;
+}
+
+.wave-wrapper {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+}
+
+/* BASE WAVE */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 120px;
+  background-repeat: repeat-x;
+  bottom: 0;
+}
+
+/* WAVE 1 */
+.wave1 {
+  background: rgba(255,255,255,0.25);
+  border-radius: 45%;
+  animation: waveMove 8s linear infinite;
+  opacity: 0.7;
+}
+
+/* WAVE 2 */
+.wave2 {
+  background: rgba(255,255,255,0.18);
+  border-radius: 40%;
+  animation: waveMoveReverse 12s linear infinite;
+  bottom: 10px;
+}
+
+/* WAVE 3 */
+.wave3 {
+  background: rgba(255,255,255,0.1);
+  border-radius: 35%;
+  animation: waveMove 16s linear infinite;
+  bottom: 20px;
+}
+
+/* ANIMATION */
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes waveMoveReverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+
+/* THERAPISTS SECTION */
+.therapists-section {
+  background: white;
+  padding: 100px 40px 120px 40px;
+  width: 100%;
+  position: relative;
+}
+
+
+.therapists-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.therapists-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.therapists-text h2 {
+  font-size: 40px;
+  color: #0a2540;
+  margin-bottom: 20px;
+}
+
+.therapists-text p {
+  color: #555;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* IMAGE GRID */
+.therapists-images {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-auto-rows: 120px;
+  gap: 15px;
+  align-items: center;
+}
+
+.therapists-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.therapists-images img:hover {
+  transform: scale(1.05);
+}
+
+/* LARGE IMAGE */
+.img-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .therapists-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .therapists-images {
+    justify-content: center;
+    margin-top: 30px;
+  }
+}
+
+
+
+/* HOW IT WORKS SECTION */
+.how-section {
+  background: white;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 40px;
+  color: #0a2540;
+  margin-bottom: 50px;
+}
+
+.how-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* VISUAL SIDE */
+.how-visual {
+  position: relative;
+  width: 420px;
+  height: 320px;
+}
+
+.how-img {
+  position: absolute;
+  width: 120px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.img1 {
+  top: 0;
+  left: 60px;
+}
+
+.img2 {
+  right: 0;
+  top: 40px;
+}
+
+.illustration {
+  position: absolute;
+  width: 160px;
+  bottom: 0;
+  left: 120px;
+}
+
+/* FLOATING SHAPES */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.shape1 {
+  width: 70px;
+  height: 70px;
+  background: #4da3ff;
+  bottom: 30px;
+  right: 40px;
+}
+
+.shape2 {
+  width: 60px;
+  height: 60px;
+  background: #ffd9a0;
+  top: 60px;
+  left: 0;
+}
+
+/* TEXT SIDE */
+.how-text {
+  flex: 1;
+  min-width: 280px;
+  text-align: left;
+}
+
+.how-text h3 {
+  font-size: 28px;
+  color: #0a2540;
+  margin-bottom: 15px;
+}
+
+.how-text p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .how-container {
+    flex-direction: column;
+  }
+
+  .how-visual {
+    transform: scale(0.9);
+  }
+
+  .how-text {
+    text-align: center;
+  }
+}
+
+
+/* FAQ SECTION */
+.faq-section {
+  background: linear-gradient(135deg, #0a2540, #133b6b);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.faq-section h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.faq-section p {
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+/* FAQ CARDS */
+.faq-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.faq-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  width: 260px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.faq-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255,255,255,0.15);
+}
+
+.faq-card h3 {
+  margin-bottom: 10px;
+}
+
+/*second waves
+
+/* FAQ CTA */
+
+/* FAQ CTA */
+.faq-cta {
+  background: #f6f7f4;
+  padding: 60px 20px 80px;
+  text-align: center;
+
+  /* This makes items stack vertically */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.faq-more {
+  color: #2e53b8;
+  font-weight: 500;
+  text-decoration: underline;
+  margin-bottom: 30px; /* spacing before button */
+}
+
+.cta-btn {
+  background: #25394b;
+  border: none;
+  padding: 18px 50px;
+  font-size: 20px;
+  border-radius: 40px;
+  color: #5c7fb3;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+/* BLUE WAVE DIVIDER */
+.blue-wave-divider {
+  position: relative;
+  background: #9394cc;
+  line-height: 0;
+}
+
+.blue-wave-divider svg {
+  display: block;
+  width: 100%;
+}
+
+.wave-layer {
+  margin-top: -60px;
+}
+
+.gift-section {
+  background: #9394cc;
+  padding: 80px 10%;
+}
+
+.gift-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.gift-text {
+  flex: 1;
+}
+
+.gift-text h2 {
+  font-size: 38px;
+  font-weight: 500;
+  color: #333;
+}
+
+.green {
+  color: #5c5ed8;
+}
+
+.gift-text p {
+  margin: 20px 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.gift-btn {
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: 1px solid #1c82e2;
+  background: transparent;
+  color: #143464;
+  cursor: pointer;
+}
+
+.gift-image img {
+  width: 350px;
+  border-radius: 20px;
+}
+
+
+/* FOOTER */
+.site-footer {
+  background: #9394cc;
+  padding: 50px 8%;
+  font-size: 14px;
+  color: #444;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #444;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #211a47;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  background: #153d70;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  background: #31416d;
+}
+
+.site-footer hr {
+  margin: 30px 0;
+  border: none;
+  height: 1px;
+  background: #ddd;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.legal-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legal-links a {
+  text-decoration: none;
+  color: #444;
+}
+
+.legal-links a:hover {
+  color: #244297;
+}
